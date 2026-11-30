@@ -2,18 +2,16 @@
 
 SQL and TAP database of Rubin catalog products, with its own ClickHouse server
 
-## Source Code
-
-* <https://github.com/mjuric/mppdb>
-
 ## Values
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for the pod |
 | clickhouse.affinity | object | Preferred anti-affinity against ephemcache pods | Affinity rules for the ClickHouse pod. The default prefers nodes not running ephemcache's large batch pods. |
+| clickhouse.backend | string | `"pod"` | Where the front end's ClickHouse server runs: `pod` (this chart's StatefulSet) or `external` (the same server and data directory run on the failover host, `clickhouse.external.host`). `external` scales the StatefulSet to zero replicas, without deleting it or its claim, and points the front end at the failover host. In both modes the pod template runs the server under an owner guard and wrapper (the `river-next-clickhouse-failover` ConfigMap) that refuse to start while the failover host owns the data directory, so a manual scale-up during a failover still meets the guard. Any other value fails rendering. |
 | clickhouse.backgroundPoolSize | int | `16` | `background_pool_size` (threads for merges and mutations) |
 | clickhouse.dataSubPath | string | `"repo/dp2_prep/u/mjuric/river-next/clickhouse"` | Path within the storage class's filesystem mounted at `/var/lib/clickhouse` (the server's data directory) |
+| clickhouse.external.host | string | `"sdfiana032.sdf.slac.stanford.edu"` | Fully qualified name of the failover host. In `external` mode the front end connects to it on port 8123; in `pod` mode the owner guard refuses to start while it answers `/ping`. Its first label is the name the owner file and heartbeat use for that side. Required. |
 | clickhouse.image.digest | string | `"sha256:bca86231e6f8e8969f442135843e44105d54fa61babd84b71f6f7c146f207a8e"` | Digest the tag is pinned to, so the image cannot change under the tag |
 | clickhouse.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the ClickHouse image |
 | clickhouse.image.repository | string | `"clickhouse/clickhouse-server"` | ClickHouse server image |
@@ -48,7 +46,7 @@ SQL and TAP database of Rubin catalog products, with its own ClickHouse server
 | config.clickhouse.port | int | `8123` | HTTP port of the ClickHouse server, supplied as `MPPDB_CLICKHOUSE_PORT` |
 | config.configPath | string | `"/etc/mppdb/mppdb.toml"` | Container path the generated `mppdb.toml` is mounted at, supplied as `MPPDB_CONFIG` |
 | config.dataDir | string | `"/data"` | Container path of the persistent data directory, supplied as `MPPDB_DATA_DIR`. The state database, spool, lake, and manifests all live beneath it, and it is where the PVC is mounted. |
-| config.databases | object | `dp2`, `ppdb`, and `ssp`; see `values.yaml` | Databases to serve, rendered into the `[databases]` tables of the generated `mppdb.toml`. This block is the authorization boundary: a database absent here is not served, whatever the catalog store holds. `chDatabase` is the physical ClickHouse database. `manifestsDir` and `lakeDir` are set only for databases that have a Parquet lake and snapshot pointer; static ClickHouse-only imports leave them out. A `registry` key is also accepted, resolved against `config.registryDir`, but it is **ignored under `MPPDB_ENGINE=clickhouse`**, which this deployment uses: the catalog comes from `TAP_SCHEMA.registries` in the store. Do not set it here. |
+| config.databases | object | `dp2`, `ppdb`, and `ssp`; see `values.yaml` | Databases to serve, rendered into the `[databases]` tables of the generated `mppdb.toml`. This block is the authorization boundary: a database absent here is not served, whatever the catalog store holds. `chDatabase` is the physical ClickHouse database. `manifestsDir` and `lakeDir` are set only for databases that have a Parquet lake and snapshot pointer; static ClickHouse-only imports leave them out. A `registry` key is also accepted, resolved against `config.registryDir`, but it is **ignored under `MPPDB_ENGINE=clickhouse`**, which this deployment uses: the catalog comes from `TAP_SCHEMA.registries` in the store. Do not set it here. An optional `indexes` list of `{table, name, expr, type, granularity}` is still rendered as `[[databases.<db>.indexes]]`, but do not set it either: those declarations are read only by mppdb ingests, which this deployment does not run, and since mppdb v0.2.0 the `indexes` block of `/catalog` is read from `system.data_skipping_indices` instead. |
 | config.defaultDatabase | string | `""` | Database that unqualified ADQL table names resolve to, written to `default_database` in the TOML configuration. **Empty on purpose**: with no default, every table reference must be qualified as `database.table`, which is what we want now that the obsolete `mppdb` database is gone and no single database is the natural home for a bare name. Setting this omits the TOML key entirely; it must name one of the `databases` entries if set at all. |
 | config.engine | string | `"clickhouse"` | Query engine, supplied as `MPPDB_ENGINE`. `clickhouse` runs ADQL against a ClickHouse server over HTTP rather than against a local DuckDB. |
 | config.extraEnv | object | `{}` | Additional environment variables for the container, as a mapping of name to value. Use this for `MPPDB_*` settings that have no dedicated value above. Never put credentials here; they come from the `river-next` secret. |

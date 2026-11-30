@@ -6,6 +6,9 @@ dependencies:
 - name: csc_shared
   version: 1.0.0
   repository: file://../../charts/csc_shared
+- name: ess-controller-sim
+  version: 1.0.0
+  condition: ess-controller-sim.enabled
 - name: csc
   alias: aurora-cloud-sensor-ess307-sim
   version: 1.0.0
@@ -280,6 +283,36 @@ dependencies:
   alias: m1m3-ess117-sim
   version: 1.0.0
   condition: m1m3-ess117-sim.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-flowmeter-ess130
+  version: 1.0.0
+  condition: m1m3-flowmeter-ess130.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-flowmeter-ess130-sim
+  version: 1.0.0
+  condition: m1m3-flowmeter-ess130-sim.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-flowmeter-ess131
+  version: 1.0.0
+  condition: m1m3-flowmeter-ess131.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-flowmeter-ess131-sim
+  version: 1.0.0
+  condition: m1m3-flowmeter-ess131-sim.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-thermal-gradients-ess132
+  version: 1.0.0
+  condition: m1m3-thermal-gradients-ess132.enabled
+  repository: file://../../charts/csc
+- name: csc
+  alias: m1m3-thermal-gradients-ess132-sim
+  version: 1.0.0
+  condition: m1m3-thermal-gradients-ess132-sim.enabled
   repository: file://../../charts/csc
 - name: csc
   alias: m2-ess106

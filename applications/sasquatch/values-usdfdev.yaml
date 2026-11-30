@@ -43,7 +43,12 @@ strimzi-kafka:
     source:
       alias: "summit"
       bootstrapServer: sasquatch-summit-kafka-bootstrap.lsst.codes:9094
-      topicsPattern: "registry-schemas, lsst.sal.ScriptQueue.logevent_nextVisit, lsst.sal.MTCamera.logevent_endReadout, lsst.sal.Scheduler.logevent_predictedSchedule, lsst.sal.Test.*"
+      topicsPattern: >-
+        registry-schemas, lsst.sal.ScriptQueue.logevent_nextVisit,
+        lsst.sal.MTCamera.logevent_endReadout,
+        lsst.sal.Scheduler.*,
+        lsst.sal.Test.*
+        lsst.sal.ESS.*
     target:
       alias: "usdf-dev"
     replication:
@@ -120,6 +125,27 @@ customInfluxDBIngress:
   annotations:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+
+influxdb-users:
+  enabled: true
+  targets:
+    - name: influxdb
+      hostname: sasquatch-influxdb
+      users:
+        - username: sasquatch
+          passwordSecretRef:
+            name: sasquatch
+            key: influxdb-sasquatch-password
+          databases:
+            - name: efd
+              privilege: READ
+        - username: metrics-reader
+          passwordSecretRef:
+            name: sasquatch
+            key: influxdb-metrics-reader-password
+          databases:
+            - name: lsst.square.metrics
+              privilege: READ
 
 telegraf-local:
   enabled: true
@@ -316,10 +342,10 @@ prompt-processing:
   topics:
     - lsst.prompt.next-visit
 
-obsloctap:
+obsforge:
   enabled: true
 
-consdb:
+obsloctap:
   enabled: true
 
 tap:

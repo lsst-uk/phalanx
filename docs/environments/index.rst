@@ -14,6 +14,7 @@ To learn more about operating a Phalanx environment, see the :doc:`/admin/index`
 
    base/index
    ccin2p3/index
+   dac/index
    idfdemo/index
    idfdev/index
    idfint/index
@@ -21,18 +22,16 @@ To learn more about operating a Phalanx environment, see the :doc:`/admin/index`
    minikube/index
    roundtable-dev/index
    roundtable-prod/index
+   ruka/index
    summit/index
    tacc-spherex/index
    tacc-spherex-dev/index
    tucson-teststand/index
    ukidacdev/index
    ukidacprod/index
-   usdf-cm/index
-   usdf-cm-dev/index
    usdfdev/index
    usdfint/index
    usdfprod/index
    usdf-rapid-analysis/index
    usdfdev-prompt-processing/index
    usdfprod-prompt-processing/index
-   usdf-tel-rsp/index

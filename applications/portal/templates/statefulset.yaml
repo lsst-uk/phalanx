@@ -41,6 +41,14 @@ spec:
                 secretKeyRef:
                   name: {{ include "portal.fullname" . }}-secret
                   key: "ADMIN_PASSWORD"
+            {{- if .Values.config.cleanupSharedMax }}
+            - name: "CLEANUP_SHARED_MAX"
+              value: {{ .Values.config.cleanupSharedMax | quote }}
+            {{- end }}
+            {{- if .Values.config.cleanupWorkareaMax }}
+            - name: "CLEANUP_WORKAREA_MAX"
+              value: {{ .Values.config.cleanupWorkareaMax | quote }}
+            {{- end }}
             - name: "PROPS_redis__host"
               value: {{ include "portal.fullname" . }}-redis
             - name: "PROPS_sso__req__auth__hosts"
@@ -115,8 +123,24 @@ spec:
               value: "95.04, -25.0 EQ_J2000"
             - name: PROPS_OP_hips_defHipsSources_label
               value: "Rubin Featured"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_columnNames_0
+              value: "refBand"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_columnNames_1
+              value: "lsst_band"
             - name: PROPS_OP_hips_adhocMocSource_label
               value: "Rubin Featured MOC"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_0
+              value: "u"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_1
+              value: "g"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_2
+              value: "r"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_3
+              value: "i"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_4
+              value: "z"
+            - name: PROPS_OP_dataServiceOptions_enumConfig_order_5
+              value: "y"
             - name: PROPS_inventory.serverURLAry
               value: "[\"https://raw.githubusercontent.com/lsst-sqre/portal-config/refs/heads/main/dce-searchPage-idf.xml\"]"
             - name: PROPS_uws.history.svcs
@@ -215,17 +239,6 @@ spec:
                                "fovDeg": 10
                             }
                             {{- end }}
-                            {{- if .Values.config.livetap }}
-                            ,
-                            {
-                               "label": "LSST Live ObsCore",
-                               "serviceId": "RubinLiveObsCore",
-                               "value": "{{ .Values.global.baseUrl }}/api/{{ .Values.config.livetap }}",
-                               "hipsUrl": "{{ .Values.global.baseUrl }}/api/hips/images/color_gri",
-                               "centerWP": "0;0;ECL",
-                               "fovDeg": 10
-                            }
-                            {{- end }}
                           ]
                       }
                    },
@@ -234,6 +247,10 @@ spec:
               value: "/firefly/config"
             - name: "CLEANUP_INTERVAL"
               value: "{{ .Values.config.cleanupInterval }}"
+            {{- if .Values.config.cleanupAppName }}
+            - name: "CLEANUP_APP_NAME"
+              value: "{{ .Values.config.cleanupAppName }}"
+            {{- end }}
             - name: VISUALIZE_FITS_SEARCH_PATH
               value: "{{ .Values.config.visualizeFitsSearchPath }}"
             - name: DEBUG

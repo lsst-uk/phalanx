@@ -1,11 +1,12 @@
 image:
   repository: ghcr.io/lsst-so/rubintv_production
-  tag: tickets-DM-56204
+  tag: tickets-DM-56797
   pullPolicy: Always
 location: BTS
 env:
   DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
   DEPLOY_BRANCH: deploy-bts
+  EFDAUTH: /project/rubintv/auth/efdauth.json
   LSST_RESOURCES_S3_PROFILE_butler: https://s3-butler.ls.lsst.org
   AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
   RAPID_ANALYSIS_DO_RAISE: True
@@ -30,6 +31,11 @@ envSecrets:
 - name: SENTRY_DSN
   secretName: rapid-analysis-secrets
   secretKey: sentry.dsn
+- name: ACCESS_TOKEN
+  secretName: rapid-analysis-gafaelfawr-token
+  secretKey: token
+gafaelfawrToken:
+  enabled: true
 securityContext:
   uid: 73006
   gid: 73006
@@ -43,6 +49,13 @@ scripts:
   - auxtel-data
   - auxtel-gen3-data
   - project-shared
+  resources:
+    requests:
+      cpu: 0.5
+      memory: 4G
+    limits:
+      cpu: 1.0
+      memory: 8G
 - name: LATISS/runButlerWatcher.py
   mounts:
   - auxtel-data

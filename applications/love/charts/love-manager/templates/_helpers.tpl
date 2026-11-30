@@ -50,6 +50,13 @@ Manager producers fullname
 {{- end }}
 
 {{/*
+Manager init fullname
+*/}}
+{{- define "love-manager-init.fullname" -}}
+{{ include "love-manager.fullname" . }}-init
+{{- end }}
+
+{{/*
 Create chart name and version as used by the chart label.
 */}}
 {{- define "love-manager.chart" -}}
@@ -81,6 +88,14 @@ helm.sh/chart: {{ include "love-manager.chart" . }}
 {{- end }}
 
 {{/*
+Manager Init Common labels
+*/}}
+{{- define "love-manager-init.labels" -}}
+helm.sh/chart: {{ include "love-manager.chart" . }}
+{{ include "love-manager-init.selectorLabels" . }}
+{{- end }}
+
+{{/*
 Common Selector labels
 */}}
 {{- define "love-manager.selectorLabels" -}}
@@ -105,13 +120,23 @@ app.kubernetes.io/instance: {{ include "love-manager.name" . }}-producer
 {{- end }}
 
 {{/*
+Manager Init Selector labels
+*/}}
+{{- define "love-manager-init.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "love-manager.name" . }}
+app.kubernetes.io/instance: {{ include "love-manager.name" . }}-init
+{{- end }}
+
+{{/*
 Handle environment parameters
  */}}
 {{- define "helpers.envFromList" -}}
 {{- $secret := .secret }}
 {{- range $var, $value := .env }}
+{{- if not (kindIs "invalid" $value) }}
 {{- $item := dict "var" $var "value" $value "secret" $secret }}
 {{ include "helpers.envType" $item }}
+{{- end }}
 {{- end }}
 {{- end }}
 

@@ -1,15 +1,18 @@
+x-secret-file-path: &secret-file-path /home/saluser/.lsst
+
 x-butler-lfa-combo: &butler-lfa-combo
   s3Credentials:
   - lfa-credentials.ini
   - butler-credentials.ini
   butlerSecret:
-    containerPath: &bs-cp /home/saluser/.lsst
+    containerPath: *secret-file-path
     dbUser: oods
     secretFilename: &bs-fn postgres-credentials.txt
-  secretFixup:
-    containerPath: *bs-cp
-    filenames:
-    - *bs-fn
+
+x-efd-auth: &efd-auth
+  efdCredentials:
+    containerPath: *secret-file-path
+    secretFilename: &efd-credentials-filename .efdauth.json
 
 atqueue:
   classifier: scriptqueue2
@@ -26,7 +29,12 @@ atqueue:
   envSecrets:
   - name: USER_USER_PASS
     key: user-user-pass
-  <<: *butler-lfa-combo
+  <<: [*butler-lfa-combo, *efd-auth]
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *bs-fn
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: project-shared
     containerPath: /project
@@ -65,6 +73,11 @@ atscheduler:
     key: aws-access-key-id
   - name: AWS_SECRET_ACCESS_KEY
     key: aws-secret-access-key
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: rubin-sim-data
     containerPath: /home/saluser/rubin_sim_data
@@ -106,7 +119,12 @@ mtqueue:
   envSecrets:
   - name: USER_USER_PASS
     key: user-user-pass
-  <<: *butler-lfa-combo
+  <<: [*butler-lfa-combo, *efd-auth]
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *bs-fn
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: project-shared
     containerPath: /project
@@ -145,6 +163,11 @@ mtscheduler:
     key: aws-access-key-id
   - name: AWS_SECRET_ACCESS_KEY
     key: aws-secret-access-key
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: rubin-sim-data
     containerPath: /home/saluser/rubin_sim_data
@@ -186,7 +209,12 @@ ocsqueue:
   envSecrets:
   - name: USER_USER_PASS
     key: user-user-pass
-  <<: *butler-lfa-combo
+  <<: [*butler-lfa-combo, *efd-auth]
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *bs-fn
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: project-shared
     containerPath: /project
@@ -225,6 +253,11 @@ ocsscheduler:
     key: aws-access-key-id
   - name: AWS_SECRET_ACCESS_KEY
     key: aws-secret-access-key
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   nfsMountpoint:
   - name: rubin-sim-data
     containerPath: /home/saluser/rubin_sim_data
@@ -256,11 +289,11 @@ watcher:
     repository: ts-dockerhub.lsst.org/watcher
   resources:
     limits:
-      cpu: 3
-      memory: 3Gi
+      cpu: 5
+      memory: 6Gi
     requests:
-      cpu: 800m
-      memory: 2Gi
+      cpu: 4
+      memory: 5Gi
   nfsMountpoint:
   - name: obs-env
     containerPath: /net/obs-env

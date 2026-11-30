@@ -32,12 +32,24 @@ config:
 
 image:
   pullSecrets: ["river-next-pull"]
-  # sha- tag of the u/mjuric/mppdb merge that contains both the OCI build and
-  # the gafaelfawr provider (mppdb b439931); CI's in-image test gate passed.
-  tag: "sha-f0d957e"
+  # mppdb release; v0.1.3 or later is required, since older images refuse a
+  # catalog carrying calibrated_fluxes. v0.2.0 and later read /catalog's
+  # indexes from system.data_skipping_indices, which mppdb_ro must be granted.
+  tag: "v0.2.1"
   pullPolicy: "Always"
 
 clickhouse:
+  # Failover switch: "pod" (the StatefulSet) or "external" (the same server and
+  # data directory run on clickhouse.external.host; see mppdb
+  # deploy/k8s/failover/RUNBOOK.md).
+  backend: "external"
+
+  # A clean shutdown over NFS can take longer than 5 minutes when the server is
+  # still loading tables or scheduling merges (2026-10-05 rehearsal: >300 s,
+  # SIGKILLed). Only a clean exit writes `released`, so give it as long as the
+  # startup probe allows.
+  terminationGracePeriodSeconds: 1800
+
   # Empty for the first deployment; then set to the address MetalLB assigned
   # from the sdf-rubin-ingest pool, so it survives the service being recreated.
   loadBalancerIP: "172.24.10.116"

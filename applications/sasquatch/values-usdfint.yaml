@@ -104,6 +104,20 @@ customInfluxDBIngress:
   enabled: true
   hostname: usdf-rsp-int.slac.stanford.edu
 
+influxdb-users:
+  enabled: true
+  targets:
+    - name: influxdb
+      hostname: sasquatch-influxdb
+      users:
+        - username: metrics-reader
+          passwordSecretRef:
+            name: sasquatch
+            key: influxdb-metrics-reader-password
+          databases:
+            - name: lsst.square.metrics
+              privilege: READ
+
 telegraf:
   enabled: true
   registry:
@@ -176,9 +190,6 @@ backup:
     - name: kapacitor
       enabled: true
       retentionDays: 7
-
-consdb:
-  enabled: true
 
 tap:
   enabled: true

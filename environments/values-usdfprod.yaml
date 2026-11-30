@@ -19,6 +19,7 @@ applications:
   ingress-nginx: false
 
   butler: true
+  cm-service: true
   consdbtap: true
   consdb: true
   datalinker: true
@@ -47,6 +48,7 @@ applications:
   strimzi-access-operator: true
   strimzi-registry-operator: true
   strimzi: true
+  svab-slack-bot: true
   tap: true
   times-square: true
   weatherbroadcaster: true

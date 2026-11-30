@@ -19,22 +19,22 @@ applications:
   ingress-nginx: false
 
   butler: true
+  cm-service: true
   consdbtap: true
   consdb: true
   datalinker: true
-  ephemcache: true
   exposure-checker: true
   exposurelog: true
   fov-quicklook: true
   grafana: true
   jira-data-proxy: true
   mobu: true
-  mpsky: true
   narrativelog: true
   nightlydigest: true
   nightreport: true
   noteburst: true
   nublado: true
+  obsforge: true
   obsloctap: true
   opensearch-cluster: true
   opensearch-operator: true
@@ -42,13 +42,11 @@ applications:
   portal: true
   ppdb-replication: true
   qserv-kafka: true
-  river: true
   river-next: true
   rubin-rag: true
   rubintv: true
   s3proxy: true
   sasquatch: true
-  schedview-snapshot: true
   semaphore: true
   sia: true
   skyviewer: true

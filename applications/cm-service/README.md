@@ -10,15 +10,28 @@ Campaign Management for Rubin Data Release Production
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| backend.affinity | object | `{}` | Affinity rules for the backend pods |
+| backend.docsPath | string | `"/docs"` | URL path prefix for apidocs |
+| backend.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the backend image |
+| backend.image.repository | string | `"ghcr.io/lsst-dm/cm-service"` | Image to use for backend containers |
+| backend.image.tag | string | The appVersion of the chart | Tag of backend image to use |
+| backend.nodeSelector | object | `{}` | Node selector rules for the backend pods |
+| backend.podAnnotations | object | `{}` | Annotations for the backend pods |
+| backend.prefix | string | `"/api"` | Path prefix on which the api is availble |
+| backend.replicaCount | int | `1` | Number of backend api pods to start |
+| backend.resources | object | See `values.yaml` | Resource limits and requests for the backend pods |
+| backend.tolerations | list | `[]` | Tolerations for the backend pods |
 | config.aws.credentialsFileSecretKey | string | `"aws-credentials-file"` | Key within the AWS secret with the contents of an AWS credentials file |
 | config.aws.defaultAccessKeyIdSecretKey | string | `"aws-access-key-id"` | Key within the AWS secret with the ACCESS_KEY_ID for the default profile |
 | config.aws.defaultS3EndpointUrl | string | `nil` | URL to use as an S3 (Object Store) Endpoint |
 | config.aws.defaultSecretAccessKeySecretKey | string | `"aws-secret-access-key"` | Key within the AWS secret with the SECRET_ACCESS_KEY for the default profile |
 | config.aws.profiles | object | `{}` | Named profiles to include in service's AWS config file |
 | config.aws.secretName | string | `"cm-service"` | Name of a secret with AWS authn details |
+| config.butler.authentication_file | string | `nil` | The path to a butler database authentication file (e.g., db-auth.yaml) |
 | config.butler.dbAuth.secretKey | string | `""` | The keyname within the secret data dictionary with the dbAuth payload |
 | config.butler.dbAuth.secretName | string | `""` | The name of a secret with Butler a dbAuth payload |
 | config.butler.repositories | object | `{}` | A mapping of butler repository names to their URIs that will be known to the service. |
+| config.butler.repository_index | string | `nil` | The path to a butler repository index file (e.g., data_repos.yaml) |
 | config.butler.storage | string | `"1Gi"` | Minimum storage requested in the butler remote area PVC |
 | config.butler.storageClassName | string | `nil` | If specified, name of storage class requested in butler remote area PVC |
 | config.butler.subPath | string | `nil` | If specified, sub-path within bound PV to be mounted as butler remote area |
@@ -26,12 +39,10 @@ Campaign Management for Rubin Data Release Production
 | config.db.hostname | string | `""` | Name of the database host |
 | config.db.name | string | `"cmservice"` | Name of the database to use for the application |
 | config.db.port | int | `5432` | Port number of the database host |
-| config.db.secretKey | string | `"internalDatabasePassword"` | Key within db authn secret with db password |
+| config.db.secretKey | string | `"postgres-password"` | Key within db authn secret with db password |
 | config.db.secretName | string | `"cm-service"` | Name of a secret with db authn details |
 | config.db.username | string | `"cmservice"` | Name of the database user to use for the application |
-| config.docsPrefix | string | `"/docs"` | URL path prefix for apidocs |
 | config.features | object | `{}` | Enabled features as a mapping of feature to "1" (enabled) or "0" (disabled) |
-| config.fqdnUrl | string | `nil` | URL FQDN, used to write absolute URLs in notifications |
 | config.htcondor.collectorHost | string | `nil` | Name of an htcondor collector host |
 | config.htcondor.fsRemoteDir.storage | string | `"1Gi"` | Minimum storage requested in the condor fs-remote PVC |
 | config.htcondor.fsRemoteDir.storageClassName | string | `nil` | If specified, name of storage class requested for condor fs-remote PVC |
@@ -56,8 +67,6 @@ Campaign Management for Rubin Data Release Production
 | config.panda.useNativeHttplib | string | `"1"` | PanDA Use Native HTTPLib instead of Curl |
 | config.panda.verifyHost | string | `"1"` | PanDA host TLS verification |
 | config.panda.virtualOrganization | string | `"Rubin"` | PanDA Virtual Organization Name for oidc |
-| config.rootPath | string | `"/cm-service"` | URL root path |
-| config.routePrefix | string | `"/cm-service"` | URL path prefix (deprecated) |
 | daemon.affinity | object | `{}` | Affinity rules for the daemon pods |
 | daemon.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the daemon image |
 | daemon.image.repository | string | `"ghcr.io/lsst-dm/cm-daemon"` | Image to use for daemon containers |
@@ -69,21 +78,11 @@ Campaign Management for Rubin Data Release Production
 | daemon.security.gid | int | `0` | Effective GID for daemon user |
 | daemon.security.uid | int | `0` | Effective UID for daemon user |
 | daemon.tolerations | list | `[]` | Tolerations for the daemon pods |
-| frontend.affinity | object | `{}` | Affinity rules for the frontend pods |
-| frontend.image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the frontend image |
-| frontend.image.repository | string | `"ghcr.io/lsst-dm/cm-service"` | Image to use for frontend containers |
-| frontend.image.tag | string | The appVersion of the chart | Tag of frontend image to use |
-| frontend.nodeSelector | object | `{}` | Node selector rules for the frontend pods |
-| frontend.podAnnotations | object | `{}` | Annotations for the frontend pods |
-| frontend.replicaCount | int | `1` | Number of frontend pods to start |
-| frontend.resources | object | See `values.yaml` | Resource limits and requests for the frontend pods |
-| frontend.tolerations | list | `[]` | Tolerations for the frontend pods |
 | global.host | string | Set by Argo CD | Host name for ingress |
 | global.vaultSecretsPath | string | Set by Argo CD | Base path for Vault secrets |
-| image.pullPolicy | string | `"IfNotPresent"` | Pull policy for the frontend image |
-| image.repository | string | `"ghcr.io/lsst-dm/cm-service"` | Image to use for frontend containers |
-| image.tag | string | The appVersion of the chart | Tag of frontend image to use |
 | ingress.annotations | object | `{}` | Additional annotations for the ingress rule |
+| ingress.fqdnUrl | string | `nil` | URL FQDN, used to write absolute URLs in notifications |
+| ingress.prefix | string | `nil` | Path prefix used on the ingress |
 | internalDB | bool | `false` | Whether to use the internal (phalanx) database |
 | web.affinity | object | `{}` | Affinity rules for the web pods |
 | web.grafana.campaignHistoryDashboard | string | `"d/abcdef/campaign-history"` | Campaign History Dashboard path |
@@ -93,9 +92,10 @@ Campaign Management for Rubin Data Release Production
 | web.image.tag | string | The appVersion of the chart | Tag of web image to use |
 | web.nodeSelector | object | `{}` | Node selection rules for the web pods |
 | web.podAnnotations | object | `{}` | Annotations for the web pods |
+| web.prefix | string | `"/gui"` | ASGI Root path for application |
 | web.replicaCount | int | `1` | Number of web pods to start |
 | web.resources | object | See `values.yaml` | Resource limits and requests for the web pods |
-| web.rootPath | string | `"/gui"` | ASGI Root path for application |
 | web.security.gid | int | `65532` | Effective GID for nonroot user |
 | web.security.uid | int | `65532` | Effective UID for nonroot user |
+| web.tokenPath | string | `"/settings/tokens"` | Path to gafaelfawr token management |
 | web.tolerations | list | `[]` | Tolerations for the web pods |

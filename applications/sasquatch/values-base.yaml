@@ -128,6 +128,27 @@ customInfluxDBIngress:
   enabled: true
   hostname: base-lsp.lsst.codes
 
+influxdb-users:
+  enabled: true
+  targets:
+    - name: influxdb
+      hostname: sasquatch-influxdb
+      users:
+        - username: sasquatch
+          passwordSecretRef:
+            name: sasquatch
+            key: influxdb-sasquatch-password
+          databases:
+            - name: efd
+              privilege: READ
+        - username: metrics-reader
+          passwordSecretRef:
+            name: sasquatch
+            key: influxdb-metrics-reader-password
+          databases:
+            - name: lsst.square.metrics
+              privilege: READ
+
 telegraf:
   enabled: true
   kafkaVersion: "3.9.1"
@@ -153,8 +174,12 @@ telegraf:
       database: "lsst.cp"
       timestamp_format: "unix"
       timestamp_field: "timestamp"
-      topicRegexps:
-        - "lsst.cp"
+      topicDiscovery:
+        enabled: true
+        includePrefixes:
+          - "lsst.cp"
+        excludePrefixes: []
+        refreshInterval: "5m"
       tags:
         - "dataset_tag"
         - "band"
@@ -210,7 +235,35 @@ telegraf:
         - "lsst.sal.ATHeaderService"
         - "lsst.sal.ATOODS"
         - "lsst.sal.ATSpectrograph"
-        - "lsst.sal.ATCamera"
+        - "lsst.sal.ATCamera.command"
+        - "lsst.sal.ATCamera.logevent"
+        - "lsst.sal.ATCamera.ackcmd"
+    latiss-telemetry:
+      enabled: true
+      database: "lsst.ATCamera"
+      timestamp_format: "unix_ms"
+      timestamp_field: "timestamp"
+      tags:
+        - "Agent"
+        - "Aspic"
+        - "Buffer"
+        - "Location"
+        - "Raft"
+        - "Reb"
+        - "Sensor"
+        - "Source"
+        - "VersionType"
+      topicDiscovery:
+        enabled: true
+        includePrefixes:
+          - "lsst.sal.ATCamera."
+        excludePrefixes:
+          - "lsst.sal.ATCamera.command"
+          - "lsst.sal.ATCamera.logevent"
+          - "lsst.sal.ATCamera.ackcmd"
+      measurementRenameRegex:
+        - pattern: '^lsst\.sal\.ATCamera\.(.+)$'
+          replacement: 'lsst.ATCamera.${1}'
     m1m3:
       enabled: true
       database: "efd"
@@ -326,7 +379,52 @@ telegraf:
         - "lsst.sal.MTHeaderService"
         - "lsst.sal.MTOODS"
         - "lsst.sal.WFOODS"
-        - "lsst.sal.MTCamera"
+        - "lsst.sal.MTCamera.command"
+        - "lsst.sal.MTCamera.logevent"
+        - "lsst.sal.MTCamera.ackcmd"
+    lsstcam-telemetry:
+      enabled: true
+      database: "lsst.MTCamera"
+      timestamp_format: "unix_ms"
+      timestamp_field: "timestamp"
+      tags:
+        - "Agent"
+        - "Aspic"
+        - "Axis"
+        - "Bay"
+        - "Buffer"
+        - "Canbus"
+        - "Cip"
+        - "Clamp"
+        - "Cold"
+        - "Controller"
+        - "Cryo"
+        - "Hardware"
+        - "Hip"
+        - "Hook"
+        - "Latch"
+        - "Location"
+        - "Ps"
+        - "RTD"
+        - "Raft"
+        - "Reb"
+        - "Segment"
+        - "Sensor"
+        - "Socket"
+        - "Source"
+        - "Truck"
+        - "VersionType"
+      topicDiscovery:
+        enabled: true
+        includePrefixes:
+          - "lsst.sal.MTCamera."
+        excludePrefixes:
+          - "lsst.sal.MTCamera.command"
+          - "lsst.sal.MTCamera.logevent"
+          - "lsst.sal.MTCamera.ackcmd"
+      measurementRenameRegex:
+        - pattern: '^lsst\.sal\.MTCamera\.(.+)$'
+          replacement: 'lsst.MTCamera.${1}'
     calsys:
       enabled: true
       database: "efd"
@@ -344,58 +442,6 @@ telegraf:
       timestamp_field: "private_efdStamp"
       topicRegexps:
         - "lsst.sal.MTVMS"
-    # CCS connectors (experimental) data is being written on separate databases for now
-    atcamera:
-      enabled: true
-      database: "lsst.ATCamera"
-      timestamp_format: "unix_ms"
-      timestamp_field: "timestamp"
-      tags:
-        - "Agent"
-        - "Aspic"
-        - "Location"
-        - "Raft"
-        - "Reb"
-        - "Sensor"
-        - "Source"
-        - "VersionType"
-      topicRegexps:
-        - "lsst.ATCamera"
-    mtcamera:
-      enabled: true
-      database: "lsst.MTCamera"
-      timestamp_format: "unix_ms"
-      timestamp_field: "timestamp"
-      tags:
-        - "Agent"
-        - "Aspic"
-        - "Axis"
-        - "Bay"
-        - "Buffer"
-        - "Canbus"
-        - "Cip"
-        - "Clamp"
-        - "Cold"
-        - "Controller"
-        - "Cryo"
-        - "Gateway"
-        - "Hardware"
-        - "Hip"
-        - "Hook"
-        - "Latch"
-        - "Location"
-        - "Ps"
-        - "RTD"
-        - "Raft"
-        - "Reb"
-        - "Segment"
-        - "Sensor"
-        - "Socket"
-        - "Source"
-        - "Truck"
-        - "VersionType"
-      topicRegexps:
-        - "lsst.MTCamera"
   resources:
     limits:
       cpu: "2"

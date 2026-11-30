@@ -16,13 +16,13 @@ A subchart to deploy the Kafdrop UI.
 | host | string | `"localhost"` | The hostname to report for the RMI registry (used for JMX) |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | image.repository | string | `"obsidiandynamics/kafdrop"` | Kafdrop Docker image repository |
-| image.tag | string | `"4.3.0"` | Kafdrop image version |
+| image.tag | string | `"4.3.1"` | Kafdrop image version |
 | ingress.annotations | object | `{}` | Additional ingress annotations |
 | ingress.enabled | bool | `false` | Whether to enable the ingress |
 | ingress.hostname | string | None, must be set if ingress is enabled | Ingress hostname |
 | ingress.path | string | `"/kafdrop-s3"` | Ingress path |
 | jmx.port | int | `8686` | Port to use for JMX. If unspecified, JMX will not be exposed. |
-| jvm.opts | string | `""` | JVM options |
+| jvm.opts | string | `"-XX:-UseBASE64Intrinsics"` | JVM options |
 | kafdrop.broker | string | `"s3-file-notifications-kafka-external-bootstrap:9094"` | Kafka service with port. |
 | kafka.broker | string | `""` | Bootstrap list of Kafka host/port pairs |
 | nodeSelector | object | `{}` | Node selector configuration |

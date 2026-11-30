@@ -5,11 +5,12 @@ metadata:
   labels:
     {{- include "consdb.labels" . | nindent 4 }}
 spec:
-  {{- if not .Values.autoscaling.enabled }}
+  {{- if not .Values.pq.autoscaling.enabled }}
   replicas: {{ .Values.pq.replicaCount }}
   {{- end }}
   selector:
     matchLabels:
+      component: pq
       {{- include "consdb.selectorLabels" . | nindent 6 }}
   template:
     metadata:
@@ -66,7 +67,7 @@ spec:
 
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
+        runAsUser: 1001
         runAsGroup: 1000
       {{- with .Values.nodeSelector }}
       nodeSelector:

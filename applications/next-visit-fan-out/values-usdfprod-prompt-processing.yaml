@@ -12,7 +12,7 @@ image:
   repository: ghcr.io/lsst-dm/next_visit_fan_out
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: 3.0.1
+  tag: 3.1.0
 
 instruments: "LSSTCam"
 
@@ -20,6 +20,10 @@ detectorConfig:
   LSSTCam:
     # Detectors turned off in early Commissioning
     120: False
+    # Not operative
+    81: False
+    82: False
+    83: False
     # Dead
     122: False
     # Heavily-vignetted detectors

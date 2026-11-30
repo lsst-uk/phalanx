@@ -1,5 +1,10 @@
+x-efd-auth: &efd-auth
+  efdCredentials:
+    containerPath: &secret-file-path /home/saluser/.lsst
+    secretFilename: &efd-credentials-filename .efdauth.json
+
 aurora-cloud-sensor-ess307-sim:
-  enabled: false
+  enabled: true
   classifier: ess307
   image:
     repository: ts-dockerhub.lsst.org/ess
@@ -217,6 +222,11 @@ eas-sim:
     repository: ts-dockerhub.lsst.org/eas
   env:
     RUN_ARG: --simulate
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   resources:
     limits:
       cpu: 750m
@@ -249,10 +259,10 @@ epm-generator-ess305-sim:
     RUN_ARG: 305 --simulate
   resources:
     requests:
-      cpu: 50m
+      cpu: 100m
       memory: 160Mi
     limits:
-      cpu: 250m
+      cpu: 500m
       memory: 320Mi
 
 epm-generator-ess306-sim:
@@ -264,10 +274,10 @@ epm-generator-ess306-sim:
     RUN_ARG: 306 --simulate
   resources:
     requests:
-      cpu: 50m
+      cpu: 100m
       memory: 160Mi
     limits:
-      cpu: 250m
+      cpu: 500m
       memory: 320Mi
 
 hvac-sim:
@@ -403,6 +413,51 @@ m1m3-ess117-sim:
     limits:
       cpu: 190m
       memory: 480Mi
+
+m1m3-flowmeter-ess130-sim:
+  enabled: true
+  classifier: ess130
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+  env:
+    RUN_ARG: 130 --simulate
+  resources:
+    requests:
+      cpu: 19m
+      memory: 160Mi
+    limits:
+      cpu: 190m
+      memory: 480Mi
+
+m1m3-flowmeter-ess131-sim:
+  enabled: true
+  classifier: ess131
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+  env:
+    RUN_ARG: 131 --simulate
+  resources:
+    requests:
+      cpu: 19m
+      memory: 160Mi
+    limits:
+      cpu: 190m
+      memory: 480Mi
+
+m1m3-thermal-gradients-ess132-sim:
+  enabled: true
+  classifier: ess132
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+  env:
+    RUN_ARG: 132
+  resources:
+    requests:
+      cpu: 100m
+      memory: 300Mi
+    limits:
+      cpu: 200m
+      memory: 600Mi
 
 m2-ess106-sim:
   enabled: true
@@ -697,10 +752,20 @@ weatherforecast:
   envSecrets:
   - name: METEOBLUE_API_KEY
     key: meteoblue-api-key
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   resources:
     requests:
       cpu: 100m
       memory: 250Mi
     limits:
-      cpu: 500m
+      cpu: 1
       memory: 512Mi
+
+ess-controller-sim:
+  enabled: true
+  image:
+    revision: 0

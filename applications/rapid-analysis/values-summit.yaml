@@ -1,11 +1,12 @@
 image:
   repository: ghcr.io/lsst-so/rubintv_production
-  tag: tickets-DM-55103
+  tag: tickets-DM-56797
   pullPolicy: Always
 location: SUMMIT
 env:
   DAF_BUTLER_REPOSITORY_INDEX: /project/data-repos.yaml
   DEPLOY_BRANCH: deploy-summit
+  EFDAUTH: /project/rubintv/auth/efdauth.json
   LSST_RESOURCES_S3_PROFILE_butler: https://s3-butler.cp.lsst.org
   AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
   BUTLER_ROLLOUT_PAUSE: 1.0
@@ -29,6 +30,8 @@ envSecrets:
 - name: SENTRY_DSN
   secretName: rapid-analysis-secrets
   secretKey: sentry.dsn
+gafaelfawrToken:
+  enabled: false
 securityContext:
   uid: 73006
   gid: 73006

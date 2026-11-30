@@ -15,7 +15,6 @@ applications:
   # despite that configuration not being officially supported by Phalanx.
   cert-manager: false
   ingress-nginx: false
-  vault-secrets-operator: false
 
   apdb-backups-gcp: true
   butler-writer-service: true
@@ -23,7 +22,6 @@ applications:
   mpsky: true
   next-visit-fan-out: true
   prompt-kafka: true
-  prompt-keda-hsc: true
   prompt-keda-latiss: true
   prompt-keda-lsstcam: true
   prompt-pub: true

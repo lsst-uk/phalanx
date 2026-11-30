@@ -7,7 +7,7 @@ ataos:
       cpu: 450m
       memory: 1024Mi
     requests:
-      cpu: 80m
+      cpu: 150m
       memory: 512Mi
 
 atbuilding:
@@ -20,7 +20,7 @@ atbuilding:
       cpu: 120m
       memory: 500Mi
     requests:
-      cpu: 12m
+      cpu: 20m
       memory: 250Mi
 
 atdome:
@@ -33,7 +33,7 @@ atdome:
       cpu: 170m
       memory: 512Mi
     requests:
-      cpu: 17m
+      cpu: 30m
       memory: 256Mi
 
 atdometrajectory:
@@ -45,7 +45,7 @@ atdometrajectory:
       cpu: 350m
       memory: 768Mi
     requests:
-      cpu: 35m
+      cpu: 70m
       memory: 256Mi
 
 atheaderservice:
@@ -85,7 +85,7 @@ athexapod:
 atmcs:
   enabled: true
   image:
-    revision: 7
+    revision: 0
     repository: ts-dockerhub.lsst.org/atmcs
   resources:
     limits:
@@ -97,7 +97,7 @@ atmcs:
 
 atoods:
   image:
-    revision: 4
+    revision: 0
     repository: ts-dockerhub.lsst.org/atoods
   env:
     CTRL_OODS_CONFIG_FILE: /etc/atoods.yaml
@@ -176,14 +176,14 @@ atoods:
 atpneumatics:
   enabled: true
   image:
-    revision: 7
+    revision: 0
     repository: ts-dockerhub.lsst.org/at_pneumatics
   resources:
     limits:
       cpu: 200m
       memory: 320Mi
     requests:
-      cpu: 20m
+      cpu: 30m
       memory: 160Mi
 
 atptg:
@@ -204,14 +204,14 @@ atptg:
 atspectrograph:
   enabled: true
   image:
-    revision: 9
+    revision: 0
     repository: ts-dockerhub.lsst.org/atspec
   resources:
     limits:
       cpu: 150m
       memory: 512Mi
     requests:
-      cpu: 15m
+      cpu: 30m
       memory: 256Mi
 
 pmd1:

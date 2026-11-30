@@ -3,6 +3,12 @@ environment:
 config:
   database_schema: "obsloctap_dev"
   separateSecrets: false
+  database_url: "usdf-butler-main-db-tx.sdf.slac.stanford.edu:5432"
+  database_name: "lsstdb1"
+  database_username: "obsloctap"
+  consdb_url: "usdf-summitdb-logical-replica-svc.sdf.slac.stanford.edu:5432"
+  consdb_database: "obsloctap"
+  consdb_username: "usdf"
 
 image:
   pullPolicy: Always
@@ -10,7 +16,7 @@ image:
 consumekafka:
   image:
     # -- Tag of image to use
-    tag: "1.1.3"
+    tag: "1.1.4"
     #tag: "tickets-dm-55367"
   logLevel: DEBUG
   pvcMountpoint:
@@ -24,7 +30,7 @@ obsloctap:
   image:
     # -- Tag of image to use
     # @default -- The appVersion of the chart
-    tag: "1.1.3"
+    tag: "1.1.4"
     #tag: "tickets-dm-55367"
     pullPolicy: Always
   logLevel: INFO

@@ -171,8 +171,6 @@ applications:
   # many other Phalanx applications, all of which assume that it is running.
   repertoire: true
 
-  # -- Enable the river application
-  river: false
 
   # -- Enable the river-next application
   river-next: false
@@ -203,9 +201,6 @@ applications:
 
   # -- Enable the keda application
   keda: false
-
-  # -- Enable the livetap application
-  livetap: false
 
   # -- Enable the love control system application
   love: false
@@ -260,9 +255,6 @@ applications:
   # -- Enable the prompt-kafka application
   prompt-kafka: false
 
-  # -- Enable the prompt-keda-hsc application
-  prompt-keda-hsc: false
-
   # -- Enable the prompt-keda-latiss application
   prompt-keda-latiss: false
 
@@ -292,13 +284,6 @@ applications:
 
   # -- Enable the sasquatch-backpack application
   sasquatch-backpack: false
-
-  # -- Enable the schedview-snapshot application
-  schedview-snapshot: false
-
-  # -- Enable the schedview-static-pages application
-  schedview-static-pages: false
-
 
   # -- Enable the sia over butler application
   sia: false
@@ -336,6 +321,9 @@ applications:
   # -- Enable the strimzi-registry-operator application
   strimzi-registry-operator: false
 
+  # -- Enable the svab-slack-bot application
+  svab-slack-bot: false
+
   # -- Enable the tap application
   tap: false
 
@@ -372,6 +360,9 @@ applications:
 
   # -- Enable the vo-cutouts application
   vo-cutouts: false
+
+  # -- Enable the weathernbeats application
+  weathernbeats: false
 
   # -- Enable the wobbly application, required if the environment will be
   # running any Safir-based UWS services

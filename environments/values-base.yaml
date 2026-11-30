@@ -43,6 +43,7 @@ applications:
   strimzi-access-operator: true
   strimzi-registry-operator: true
   uws: true
+  weathernbeats: true
 
 namespaceLabels:
   sasquatch:
@@ -52,7 +53,7 @@ namespaceLabels:
     k8up-enabled: "true"
 
 controlSystem:
-  imageTag: "c0044"
+  imageTag: "c0045"
   siteTag: "base"
   s3EndpointUrl: "https://s3.ls.lsst.org"
 

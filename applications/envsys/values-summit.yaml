@@ -1,24 +1,29 @@
+x-efd-auth: &efd-auth
+  efdCredentials:
+    containerPath: &secret-file-path /home/saluser/.lsst
+    secretFilename: &efd-credentials-filename .efdauth.json
+
 automatic-transfer-switch-ess309:
   enabled: true
   classifier: ess309
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 309
   resources:
     requests:
-      cpu: 19m
+      cpu: 20m
       memory: 180Mi
     limits:
-      cpu: 190m
+      cpu: 200m
       memory: 360Mi
 
 auxtel-ess201:
   enabled: true
   classifier: ess201
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 201
@@ -34,7 +39,7 @@ auxtel-ess202:
   enabled: true
   classifier: ess202
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 202
@@ -50,7 +55,7 @@ auxtel-ess308:
   enabled: true
   classifier: ess308
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 308
@@ -66,13 +71,13 @@ auxtel-ess204:
   enabled: true
   classifier: ess204
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 204
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 160Mi
     limits:
       cpu: 190m
@@ -82,7 +87,7 @@ calibhill-ess301:
   enabled: true
   classifier: ess301
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 301
@@ -98,13 +103,13 @@ camera-ess111:
   enabled: true
   classifier: ess111
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 111
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 170Mi
     limits:
       cpu: 190m
@@ -114,7 +119,7 @@ cleanroom-ess109:
   enabled: true
   classifier: ess109
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 109
@@ -129,7 +134,7 @@ cleanroom-ess109:
 dimm1:
   enabled: true
   image:
-    revision: 5
+    revision: 0
     repository: ts-dockerhub.lsst.org/dimm
   env:
     RUN_ARG: 1
@@ -144,7 +149,7 @@ dimm1:
 dimm2:
   enabled: true
   image:
-    revision: 5
+    revision: 0
     repository: ts-dockerhub.lsst.org/dimm
   env:
     RUN_ARG: 2
@@ -180,7 +185,7 @@ earthquake-ess302:
   enabled: true
   classifier: ess302
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 302
@@ -195,8 +200,13 @@ earthquake-ess302:
 eas:
   enabled: true
   image:
-    revision: 9
+    revision: 0
     repository: ts-dockerhub.lsst.org/eas
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   resources:
     requests:
       cpu: 120m
@@ -209,13 +219,13 @@ epm-ess303:
   enabled: true
   classifier: ess303
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 303
   resources:
     requests:
-      cpu: 500m
+      cpu: 1
       memory: 200Mi
     limits:
       cpu: 2
@@ -225,7 +235,7 @@ epm-generator-ess305:
   enabled: true
   classifier: ess305
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 305
@@ -241,7 +251,7 @@ epm-generator-ess306:
   enabled: true
   classifier: ess306
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 306
@@ -256,7 +266,7 @@ epm-generator-ess306:
 hvac:
   enabled: true
   image:
-    revision: 7
+    revision: 0
     repository: ts-dockerhub.lsst.org/hvac
   env:
     RUN_ARG: --state enabled
@@ -272,13 +282,13 @@ louver-h1-ess441:
   enabled: true
   classifier: ess441
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 441
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -288,13 +298,13 @@ louver-h1h2-ess442:
   enabled: true
   classifier: ess442
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 442
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -304,13 +314,13 @@ louver-h2-ess443:
   enabled: true
   classifier: ess443
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 443
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -320,13 +330,13 @@ m1m3-ess113:
   enabled: true
   classifier: ess113
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 113
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -336,13 +346,13 @@ m1m3-ess114:
   enabled: true
   classifier: ess114
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 114
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -352,13 +362,13 @@ m1m3-ess115:
   enabled: true
   classifier: ess115
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 115
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -368,13 +378,13 @@ m1m3-ess116:
   enabled: true
   classifier: ess116
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 116
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -384,23 +394,69 @@ m1m3-ess117:
   enabled: true
   classifier: ess117
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 117
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
       memory: 540Mi
 
+m1m3-flowmeter-ess130:
+  enabled: true
+  classifier: ess130
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+  env:
+    RUN_ARG: 130
+  resources:
+    requests:
+      cpu: 19m
+      memory: 160Mi
+    limits:
+      cpu: 190m
+      memory: 480Mi
+
+m1m3-flowmeter-ess131:
+  enabled: true
+  classifier: ess131
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+  env:
+    RUN_ARG: 131
+  resources:
+    requests:
+      cpu: 19m
+      memory: 160Mi
+    limits:
+      cpu: 190m
+      memory: 480Mi
+
+m1m3-thermal-gradients-ess132:
+  enabled: true
+  classifier: ess132
+  image:
+    repository: ts-dockerhub.lsst.org/ess
+    revision: 2
+  env:
+    RUN_ARG: 132
+  resources:
+    requests:
+      cpu: 100m
+      memory: 500Mi
+    limits:
+      cpu: 200m
+      memory: 1Gi
+
 m2-ess106:
   enabled: true
   classifier: ess106
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 106
@@ -416,13 +472,13 @@ m2-ess112:
   enabled: true
   classifier: ess112
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 112
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 170Mi
     limits:
       cpu: 190m
@@ -432,7 +488,7 @@ mtdome-ess404:
   enabled: true
   classifier: ess404
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 404
@@ -448,13 +504,13 @@ mtdome-ess405:
   enabled: true
   classifier: ess405
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 405
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 170Mi
     limits:
       cpu: 190m
@@ -464,13 +520,13 @@ partsens-ess127:
   enabled: true
   classifier: ess127
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 127
   resources:
     requests:
-      cpu: 19m
+      cpu: 50m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -480,13 +536,13 @@ partsens-ess128:
   enabled: true
   classifier: ess128
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 128
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -496,13 +552,13 @@ partsens-ess129:
   enabled: true
   classifier: ess129
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 129
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -512,7 +568,7 @@ ringss-ess304:
   enabled: true
   classifier: ess304
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 304
@@ -532,7 +588,7 @@ tea-ess123:
   enabled: true
   classifier: ess123
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 123
@@ -548,7 +604,7 @@ tea-ess124:
   enabled: true
   classifier: ess124
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 124
@@ -564,7 +620,7 @@ tea-ess125:
   enabled: true
   classifier: ess125
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 125
@@ -580,7 +636,7 @@ tea-ess126:
   enabled: true
   classifier: ess126
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 126
@@ -596,7 +652,7 @@ tma-ess121:
   enabled: true
   classifier: ess121
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 121
@@ -612,13 +668,13 @@ tma-ess122:
   enabled: true
   classifier: ess122
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 122
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 170Mi
     limits:
       cpu: 190m
@@ -628,7 +684,7 @@ tma-ess104:
   enabled: true
   classifier: ess104
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 104
@@ -644,7 +700,7 @@ tma-ess105:
   enabled: true
   classifier: ess105
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 105
@@ -660,7 +716,7 @@ tma-ess110:
   enabled: true
   classifier: ess110
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 110
@@ -676,13 +732,13 @@ ups-server-room1-ess310:
   enabled: true
   classifier: ess310
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 310
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -692,13 +748,13 @@ ups-server-room2-ess311:
   enabled: true
   classifier: ess311
   image:
-    revision: 6
+    revision: 0
     repository: ts-dockerhub.lsst.org/ess
   env:
     RUN_ARG: 311
   resources:
     requests:
-      cpu: 19m
+      cpu: 30m
       memory: 180Mi
     limits:
       cpu: 190m
@@ -706,17 +762,22 @@ ups-server-room2-ess311:
 
 weatherforecast:
   image:
-    revision: 3
+    revision: 0
     repository: ts-dockerhub.lsst.org/weatherforecast
   env:
     RUN_ARG: --state enabled
   envSecrets:
   - name: METEOBLUE_API_KEY
     key: meteoblue-api-key
+  <<: *efd-auth
+  secretFixup:
+    containerPath: *secret-file-path
+    filenames:
+    - *efd-credentials-filename
   resources:
     requests:
-      cpu: 100m
+      cpu: 500m
       memory: 256Mi
     limits:
-      cpu: 500m
+      cpu: 2
       memory: 512Mi

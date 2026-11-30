@@ -144,6 +144,26 @@ config:
     # the edition as before.
     copyRetryDelaySeconds: 30.0
 
+    # -- Whether a GitHub `push` delivery puts the keeper-synced projects
+    # bound to the pushed repository on keeper-sync's fast polling path
+    # (lsst-sqre/docverse#803). On, the webhook stamps the pushed branch or
+    # tag onto each project's sync state and `keeper_sync_tier_main`
+    # checks that ref on LTD Keeper every tick for `pushWindowSeconds`,
+    # publishing a `keeper_sync_push_check` event per visit. Off, the
+    # webhook stamps nothing and keeper-sync polls on its ordinary cohort
+    # cadence. Needs the GitHub App installed on the pushed repository's
+    # organization, or the delivery never reaches Docverse.
+    pushHotPathEnabled: true
+
+    # -- How long, in seconds, a pushed ref stays on keeper-sync's fast
+    # polling path after its latest push. The push only hints that LTD
+    # Keeper is about to change, since the repository's CI builds and
+    # uploads the docs afterwards, so the window has to cover a CI run. A
+    # ref whose window closes without an LTD rebuild drops back to the
+    # project's ordinary cadence; a repeated push restarts its window.
+    # Only read while `pushHotPathEnabled` is on.
+    pushWindowSeconds: 3600
+
   memoryDiagnostics:
     # -- Enable the in-process memory sampler in every Docverse process
     # (API, worker, Keeper-sync worker, maintenance worker). When on, each
@@ -219,6 +239,21 @@ config:
     # purgatory_cleanup dispatcher cron runs.
     purgatoryCleanupCronMinute: 23
 
+  buildProcessing:
+    # -- Per-job timeout, in seconds, for `build_processing` jobs on the
+    # default pool: arq cancels a job that runs past it, failing its
+    # `queue_jobs` row and its build with reason `job_timeout`. One job
+    # downloads the uploaded tarball, unpacks every file into the
+    # organization's object store, registers the build, and enqueues its
+    # edition publishes, so its wall clock grows with the size of the build.
+    # The default is arq's own implicit 300 s, which the job ran under
+    # before it was a setting; size it from a measured upload of the largest
+    # build the deployment takes, at about twice that wall clock. It must sit
+    # at least 1800 s below `config.reaperThresholds.buildProcessingSeconds`
+    # (so at most 27000 at the stock 8 h threshold) or the server refuses to
+    # start, since the reaper must never fail a job arq is still running.
+    jobTimeoutSeconds: 300
+
   # -- Whether a long-profile edition publish is followed by a purge of the
   # project's hostname from the Cloudflare edge cache. Leave this off until
   # the Docverse Worker edge-caches edition responses: today a purge
@@ -227,6 +262,13 @@ config:
   # keeper-sync backfill across many hostnames exceeds within seconds.
   # Re-enabling is tracked in lsst-sqre/docverse#683.
   cdnPurgeEnabled: false
+
+  # -- Value of `MALLOC_ARENA_MAX` for every Docverse process. Capping
+  # glibc malloc arenas at 2 halved the resident memory the Keeper-sync
+  # worker keeps after a burst of build copies (lsst-sqre/docverse#760,
+  # dev run 4 on lsst-sqre/docverse#751) at no visible cost. Set to the
+  # empty string to leave glibc's default.
+  mallocArenaMax: "2"
 
   # -- Set true during a credential-encryption (Fernet) key rotation to deliver
   # the retired key (DOCVERSE_CREDENTIAL_ENCRYPTION_KEY_RETIRED) to all pods so
@@ -252,6 +294,9 @@ config:
     # -- Stuck-run reaper threshold, in seconds, for purgatory_cleanup jobs
     # (maintenance pool).
     purgatoryCleanupSeconds: 21600
+    # -- Stuck-run reaper threshold, in seconds, for excluded_path_scrub jobs
+    # (maintenance pool).
+    excludedPathScrubSeconds: 21600
     # -- Stuck-run reaper threshold, in seconds, for dashboard_build jobs.
     dashboardBuildSeconds: 1800
     # -- Stuck-run reaper threshold, in seconds, for publish_edition jobs.
@@ -292,6 +337,13 @@ resources:
     cpu: "50m"
     memory: "100Mi"
 
+# -- Size limit of the disk-backed `emptyDir` mounted at `/tmp` in the
+# docverse worker pod. `build_processing` spools each staging tarball
+# there while unpacking it (the extracted files never touch disk), so
+# this must hold the largest tarball for every build_processing job
+# that can run at once, within the pod's ephemeral-storage limit.
+workerTmpSizeLimit: "512Mi"
+
 # -- Resource limits and requests for the docverse worker pod
 # @default -- See `values.yaml`
 workerResources:
@@ -314,10 +366,7 @@ syncWorker:
 
   # -- Additional environment variables for the Keeper-sync worker
   # container, as a list of `name`/`value` pairs. Meant for runtime
-  # experiments that need no chart change, such as `MALLOC_ARENA_MAX`
-  # set to `"2"` to cap glibc malloc arenas when the memory sampler
-  # shows resident size far above the traced Python heap
-  # (lsst-sqre/docverse#753).
+  # experiments that need no chart change (lsst-sqre/docverse#753).
   extraEnv: []
 
   # -- Resource limits and requests for the Keeper-sync worker pod
@@ -328,11 +377,18 @@ syncWorker:
       # -- Higher than the other workers because keeper-sync buffers whole
       # LTD objects in memory while copying builds, across several
       # concurrent jobs. Measured idle RSS after a 477-project backfill
-      # is about 840Mi (roundtable-prod, 2026-09-23), so the previous
-      # 1Gi limit left almost no room for the next wave.
-      memory: "2Gi"
+      # is about 840Mi (roundtable-prod, 2026-09-23). The 2Gi limit was
+      # OOM-killed twice (2026-10-30) while importing T&S builds that
+      # ship Sphinx `.doctrees/` caches with a 119 MB
+      # `environment.pickle` per build.
+      memory: "4Gi"
     requests:
-      cpu: "50m"
+      # -- The hourly `keeper_sync_tier_other` pass runs at 0.6-0.7 cores
+      # for five to six minutes, and the worker averaged 113% of the
+      # earlier 75m request (roundtable-prod, 2026-11-18, docverse
+      # 1.0.0b17). 250m covers the hourly average with room for the pass
+      # to grow; the bursts still run above it, under the limit.
+      cpu: "250m"
       memory: "512Mi"
 
   # -- Affinity rules for the Keeper-sync worker pod
@@ -386,7 +442,7 @@ cloudsql:
     repository: "gcr.io/cloudsql-docker/gce-proxy"
 
     # -- Cloud SQL Auth Proxy tag to use
-    tag: "1.38.3"
+    tag: "1.38.5"
 
     # -- Pull policy for Cloud SQL Auth Proxy images
     pullPolicy: "IfNotPresent"
@@ -395,7 +451,7 @@ cloudsql:
   # @default -- See `values.yaml`
   resources:
     limits:
-      cpu: "100m"
+      cpu: "1"
       memory: "30Mi"
     requests:
       cpu: "5m"

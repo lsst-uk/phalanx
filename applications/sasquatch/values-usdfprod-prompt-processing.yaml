@@ -69,6 +69,9 @@ alert-brokers:
 
   serviceAccountsReadWrite:
 
+    - username: "alert-test"
+      topics: *communityReadonlyTopics
+
     - username: "prompt-alert"
       topics: *communityReadonlyTopics
 
@@ -112,7 +115,7 @@ alert-stream-schema-sync:
   enabled: true
   schemaSync:
     image:
-      tag: w.2026.28
+      tag: tickets-DM-56879
 
 chronograf:
   enabled: false
