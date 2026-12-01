@@ -26,6 +26,9 @@ config:
         across wavelengths, making them particularly well suited for colour studies, SED-based analysis, and
         any science that benefits from uniform measurements over all bands.
         docsUrl: "https://community.lsst.org/t/lsst-dp1-vista-video-fusion-dataset-on-the-uk-rsp/12189"
+    twomass:
+      description: >-
+        2MASS near-IR whole-sky survey 1997-2001. Full description to follow.
   availableDatasets:
     - "dp1"
     - "dp2"
