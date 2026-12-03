@@ -3,6 +3,7 @@ replicaCount: 2
 config:
   allowSubdomains: true
   slackAlerts: true
+  updateSchema: true
 
   metrics:
     enabled: true
@@ -51,6 +52,10 @@ config:
       notebook:
         cpu: 15.0
         memory: 120
+      tap:
+        ppdb:
+          concurrent: 12
+          bytesProcessed: 1099511627776
 
   # Allow access by GitHub team.
   groupMapping:

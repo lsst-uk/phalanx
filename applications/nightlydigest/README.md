@@ -33,6 +33,7 @@ Nightlydigest logging and reporting service
 | nightlydigest-backend.annotations | object | `{}` | This allows for the specification of pod annotations. |
 | nightlydigest-backend.env | list | `[]` | List of Kubernetes environment variable specifiers. |
 | nightlydigest-backend.envSecrets | list | `[]` | List of environment variables that should come from secrets. |
+| nightlydigest-backend.epoAccessEnabled | bool | `false` | If true a Gafaelfawr service token for EPO access will be created. |
 | nightlydigest-backend.gid | int | `73006` | The group ID to run the backend container as. Match runAsGroup in securityContext for mounted volumes. |
 | nightlydigest-backend.image.pullPolicy | string | `"IfNotPresent"` | The pull policy on the Nightlydigest backend image. |
 | nightlydigest-backend.image.repository | string | `"lsstts/nightlydigest-backend"` | The Nightlydigest backend image to use. |
@@ -53,7 +54,7 @@ Nightlydigest logging and reporting service
 | nightlydigest-nginx.affinity | object | `{}` | Affinity rules for the NGINX pod |
 | nightlydigest-nginx.image.pullPolicy | string | `"IfNotPresent"` | The pull policy on the NGINX image |
 | nightlydigest-nginx.image.repository | string | `"nginx"` | The NGINX image to use |
-| nightlydigest-nginx.image.tag | string | `"1.31.8"` | The tag to use for the NGINX image |
+| nightlydigest-nginx.image.tag | string | `"1.31.10"` | The tag to use for the NGINX image |
 | nightlydigest-nginx.imagePullSecrets | list | `[]` | The list of pull secrets needed for the images. If this section is used, each object listed can have the following attributes defined: _name_ (The label identifying the pull-secret to use) |
 | nightlydigest-nginx.ingress.annotations | object | `{}` | Annotations for the NGINX ingress |
 | nightlydigest-nginx.ingress.className | string | `"nginx"` | Assign the Ingress class name |

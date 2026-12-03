@@ -255,9 +255,6 @@ applications:
   # -- Enable the prompt-kafka application
   prompt-kafka: false
 
-  # -- Enable the prompt-keda-hsc application
-  prompt-keda-hsc: false
-
   # -- Enable the prompt-keda-latiss application
   prompt-keda-latiss: false
 
@@ -287,13 +284,6 @@ applications:
 
   # -- Enable the sasquatch-backpack application
   sasquatch-backpack: false
-
-  # -- Enable the schedview-snapshot application
-  schedview-snapshot: false
-
-  # -- Enable the schedview-static-pages application
-  schedview-static-pages: false
-
 
   # -- Enable the sia over butler application
   sia: false

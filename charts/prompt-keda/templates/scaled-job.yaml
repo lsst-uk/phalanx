@@ -42,6 +42,8 @@ spec:
                   {{- .Values.instrument.pipelines.main | nindent 18 }}
               - name: SKYMAP
                 value: {{ .Values.instrument.skymap }}
+              - name: TEMPLATE_COLLECTION
+                value: {{ .Values.instrument.templateCollection }}
               - name: MESSAGE_EXPIRATION
                 value: {{ .Values.keda.redisStreams.expiration | toString | quote }}
               - name: PRELOAD_PADDING
@@ -140,6 +142,8 @@ spec:
               - name: AP_KAFKA_TOPIC
                 value: {{ .Values.alerts.topic}}
               - name: LOCAL_REPOS
+                value: /tmp-butler
+              - name: LSST_RESOURCES_TMPDIR
                 value: /tmp-butler
               - name: SERVICE_LOG_LEVELS
                 value: {{ .Values.logLevel }}

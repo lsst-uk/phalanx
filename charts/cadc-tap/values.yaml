@@ -76,7 +76,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use.
-      tag: "3.29.0"
+      tag: "3.32.0"
 
   qserv:
     # -- QServ hostname:port to connect to
@@ -105,7 +105,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use
-      tag: "3.29.0"
+      tag: "3.32.0"
 
     # -- Whether the Qserv database is password protected. Only used for
     # direct-to-Qserv execution (`config.kafka.enabled: false`).
@@ -152,7 +152,7 @@ config:
       pullPolicy: "IfNotPresent"
 
       # -- Tag of TAP image to use
-      tag: "3.29.0"
+      tag: "3.32.0"
 
   # -- Address to a MySQL database containing TAP schema data
   tapSchemaAddress: "cadc-tap-schema-db:3306"
@@ -168,6 +168,10 @@ config:
 
   # -- GCS bucket type (GCS or S3)
   gcsBucketType: "GCS"
+
+  # -- Whether to mount the `google_creds.json` service account credentials.
+  # Only needed when `gcsBucketType` is GCS.
+  googleCredentialsEnabled: true
 
   # -- Name of the bucket in which to store uploaded tables. Must be the same
   # type as `gcsBucket`.
@@ -245,8 +249,8 @@ config:
   maxExecutionDuration: "43200"
 
   # -- Maximum size in bytes of an uploaded table (TAP_UPLOAD).
-  # Leave empty to use the default (33554432, 32 MiB).
-  maxUploadSize: ""
+  # Leave empty to use the TAP service default (33554432, 32 MiB).
+  maxUploadSize: "104857600"
 
   # -- Maximum UWS job destruction time in seconds.
   # Leave empty to use the default (604800, 1 week).
@@ -469,7 +473,7 @@ cloudsql:
     repository: "gcr.io/cloudsql-docker/gce-proxy"
 
     # -- Cloud SQL Auth Proxy tag to use
-    tag: "1.38.4"
+    tag: "1.38.6"
 
     # -- Pull policy for Cloud SQL Auth Proxy images
     pullPolicy: "IfNotPresent"

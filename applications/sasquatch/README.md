@@ -29,7 +29,7 @@ Rubin Observatory's telemetry service
 | chronograf.env | object | See `values.yaml` | Additional environment variables for Chronograf |
 | chronograf.envFromSecret | string | `"sasquatch"` | Name of secret to use. The keys `generic_client_id`, `generic_client_secret`, and `token_secret` should be set. |
 | chronograf.image.repository | string | `"docker.io/library/chronograf"` | Docker image to use for Chronograf |
-| chronograf.image.tag | string | `"1.11.6"` | Docker tag to use for Chronograf |
+| chronograf.image.tag | string | `"1.11.7"` | Docker tag to use for Chronograf |
 | chronograf.ingress.className | string | `"nginx"` | Ingress class to use |
 | chronograf.ingress.enabled | bool | `false` | Whether to enable the Chronograf ingress |
 | chronograf.ingress.hostname | string | None, must be set if the ingress is enabled | Hostname of the ingress |
@@ -562,7 +562,7 @@ Rubin Observatory's telemetry service
 | kafbat.cluster.name | string | `"sasquatch"` | Name of the Strimzi cluster. Synchronize this with the cluster name in the parent Sasquatch chart. |
 | kafbat.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | kafbat.image.repository | string | `"ghcr.io/kafbat/kafka-ui"` | kafbat Docker image repository |
-| kafbat.image.tag | string | `"v1.5.0"` | kafbat image version |
+| kafbat.image.tag | string | `"v1.5.1"` | kafbat image version |
 | kafbat.ingress.annotations | object | `{}` | Additional ingress annotations |
 | kafbat.ingress.enabled | bool | `false` | Whether to enable the ingress |
 | kafbat.ingress.path | string | `"/kafbat"` | Ingress path |
@@ -596,7 +596,7 @@ Rubin Observatory's telemetry service
 | kafdrop.ingress.enabled | bool | `false` | Whether to enable the ingress |
 | kafdrop.ingress.path | string | `"/kafdrop"` | Ingress path |
 | kafdrop.jmx.port | int | `8686` | Port to use for JMX. If unspecified, JMX will not be exposed. |
-| kafdrop.jvm.opts | string | `""` | JVM options |
+| kafdrop.jvm.opts | string | `"-XX:-UseBASE64Intrinsics"` | JVM options |
 | kafdrop.kafka.broker | string | `"sasquatch-kafka-bootstrap.sasquatch:9092"` | Bootstrap list of Kafka host/port pairs |
 | kafdrop.kafka.topicPrefixes | list | ["lsst"] | Kafka topic prefixes to filter topics by |
 | kafdrop.kafka.user | string | kafdrop | Kafdrop Kafka user |
@@ -627,7 +627,7 @@ Rubin Observatory's telemetry service
 | kafdrop-remote.ingress.enabled | bool | `false` | Whether to enable the ingress |
 | kafdrop-remote.ingress.path | string | `"/kafdrop"` | Ingress path |
 | kafdrop-remote.jmx.port | int | `8686` | Port to use for JMX. If unspecified, JMX will not be exposed. |
-| kafdrop-remote.jvm.opts | string | `""` | JVM options |
+| kafdrop-remote.jvm.opts | string | `"-XX:-UseBASE64Intrinsics"` | JVM options |
 | kafdrop-remote.kafka.broker | string | `"sasquatch-kafka-bootstrap.sasquatch:9092"` | Bootstrap list of Kafka host/port pairs |
 | kafdrop-remote.kafka.topicPrefixes | list | ["lsst"] | Kafka topic prefixes to filter topics by |
 | kafdrop-remote.kafka.user | string | kafdrop | Kafdrop Kafka user |
@@ -725,7 +725,7 @@ Rubin Observatory's telemetry service
 | rest-proxy.heapOptions | string | `"-Xms8192M -Xmx8192M"` | Kafka REST proxy JVM Heap Option |
 | rest-proxy.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | rest-proxy.image.repository | string | `"confluentinc/cp-kafka-rest"` | Kafka REST proxy image repository |
-| rest-proxy.image.tag | string | `"8.4.0"` | Kafka REST proxy image tag |
+| rest-proxy.image.tag | string | `"8.4.1"` | Kafka REST proxy image tag |
 | rest-proxy.ingress.annotations | object | `{"nginx.ingress.kubernetes.io/rewrite-target":"/$2"}` | Annotations that will be added to the Ingress resource |
 | rest-proxy.ingress.anonymous | bool | false | Whether to enable anonymous access to the REST proxy |
 | rest-proxy.ingress.enabled | bool | `false` | Whether to enable the ingress for the REST proxy |
@@ -745,7 +745,7 @@ Rubin Observatory's telemetry service
 | schema-registry.compatibilityLevel | string | `"none"` | Compatibility level for the Schema Registry. Options are: none, backward, backward_transitive, forward, forward_transitive, full, and full_transitive. |
 | schema-registry.groupId | string | The chart fullname | Kafka consumer group ID used by this Schema Registry cluster. Defaults to the chart fullname so that multiple Registry clusters can share Kafka. |
 | schema-registry.image.repository | string | `"confluentinc/cp-schema-registry"` | Docker image for the Confluent Schema Registry. |
-| schema-registry.image.tag | string | `"8.4.0"` | Docker image tag for the Confluent Schema Registry. |
+| schema-registry.image.tag | string | `"8.4.1"` | Docker image tag for the Confluent Schema Registry. |
 | schema-registry.ingress.annotations | object | `{"nginx.ingress.kubernetes.io/rewrite-target":"/$2"}` | Annotations that will be added to the Ingress resource |
 | schema-registry.ingress.anonymous | bool | false | Whether to enable anonymous access to the Schema Registry |
 | schema-registry.ingress.enabled | bool | `false` | Whether to enable an ingress for the Schema Registry |
@@ -758,7 +758,7 @@ Rubin Observatory's telemetry service
 | schema-registry-remote.compatibilityLevel | string | `"none"` | Compatibility level for the Schema Registry. Options are: none, backward, backward_transitive, forward, forward_transitive, full, and full_transitive. |
 | schema-registry-remote.groupId | string | The chart fullname | Kafka consumer group ID used by this Schema Registry cluster. Defaults to the chart fullname so that multiple Registry clusters can share Kafka. |
 | schema-registry-remote.image.repository | string | `"confluentinc/cp-schema-registry"` | Docker image for the Confluent Schema Registry. |
-| schema-registry-remote.image.tag | string | `"8.4.0"` | Docker image tag for the Confluent Schema Registry. |
+| schema-registry-remote.image.tag | string | `"8.4.1"` | Docker image tag for the Confluent Schema Registry. |
 | schema-registry-remote.ingress.annotations | object | `{"nginx.ingress.kubernetes.io/rewrite-target":"/$2"}` | Annotations that will be added to the Ingress resource |
 | schema-registry-remote.ingress.anonymous | bool | false | Whether to enable anonymous access to the Schema Registry |
 | schema-registry-remote.ingress.enabled | bool | `false` | Whether to enable an ingress for the Schema Registry |
