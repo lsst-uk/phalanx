@@ -3,7 +3,7 @@ controller:
     images:
       source:
         type: "docker"
-        registry: "ghcr.io"
+        registry: "registry.hub.docker.com" # to move to ghcr need to change creds
         repository: "lsst-sqre/sciplat-lab"
     lab:
       env:
