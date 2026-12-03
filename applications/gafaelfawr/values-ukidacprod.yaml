@@ -21,11 +21,11 @@ config:
 
   ldap:
     url: "ldap://aai.lsst.ac.uk"
-    userDn: "cn=admin,dc=test,dc=lsst,dc=ac,dc=uk"
-    userBaseDn: "ou=users,dc=test,dc=lsst,dc=ac,dc=uk"
+    userDn: "cn=admin,dc=lsst,dc=ac,dc=uk"
+    userBaseDn: "ou=users,dc=lsst,dc=ac,dc=uk"
     uidAttr: "uidNumber"
     gidAttr: "gidNumber"
-    groupBaseDn: "ou=groups,dc=test,dc=lsst,dc=ac,dc=uk"
+    groupBaseDn: "ou=groups,dc=lsst,dc=ac,dc=uk"
     groupMemberAttr: "memberUid"
     groupSearchByDn: false
 
