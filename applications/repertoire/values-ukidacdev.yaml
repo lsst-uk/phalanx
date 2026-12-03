@@ -38,8 +38,8 @@ config:
     - "comcam_vista"
     - "twomass"
   tap:
-    schemaVersion: "w.2026.48-dev16725c"
-    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.48-dev16725c.tar.gz"
+    schemaVersion: "w.2026.48-dev.4b8b519"
+    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.48-dev.4b8b519.tar.gz"
     servers:
       tap:
         schemas:
