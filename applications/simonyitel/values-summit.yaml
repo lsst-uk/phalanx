@@ -686,9 +686,7 @@ vmslogger:
   image:
     repository: ts-dockerhub.lsst.org/vms_logger
     revision: 2
-  enabled: false
-  command:
-  - vmslogger
+  enabled: true
   s3:
     bucket_name: rubinobs-lfa-cp
   loggers:
