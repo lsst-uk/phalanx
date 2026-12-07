@@ -19,22 +19,22 @@ controller:
         - name: "data"
           source:
             serverPath: "/data"
-            server: "192.41.122.33"
+            server: "192.41.122.94"
             type: "nfs"
         - name: "home"
           source:
             serverPath: "/jhome"
-            server: "192.41.122.33"
+            server: "192.41.122.94"
             type: "nfs"
         - name: "datasets"
           source:
             serverPath: "/datasets"
-            server: "192.41.122.33"
+            server: "192.41.122.94"
             type: "nfs"
         - name: "rubin"
           source:
             serverPath: "/data/butler/rubin"
-            server: "192.41.122.33"
+            server: "192.41.122.94"
             type: "nfs"
       volumeMounts:
         - containerPath: "/data"
