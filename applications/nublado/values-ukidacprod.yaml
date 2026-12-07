@@ -4,7 +4,7 @@ controller:
       source:
         type: "docker"
         registry: "ghcr.io" # formerly registry.hub.docker.com
-        repository: "lsstsqre/sciplat-lab"
+        repository: "lsst-sqre/sciplat-lab"
     lab:
       env:
         AUTO_REPO_URLS: "https://github.com/lsst-uk/unified-tutorial-notebooks"
