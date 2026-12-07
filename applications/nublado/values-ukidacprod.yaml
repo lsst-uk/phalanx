@@ -3,7 +3,7 @@ controller:
     images:
       source:
         type: "docker"
-        registry: "registry.hub.docker.com"
+        registry: "ghcr.io" # formerly registry.hub.docker.com
         repository: "lsstsqre/sciplat-lab"
     lab:
       env:
