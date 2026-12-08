@@ -29,26 +29,51 @@ config:
     twomass:
       description: >-
         2MASS near-IR whole-sky survey 1997-2001. Full description to follow.
+    gaiadr3:
+      description: >-
+        Full description to follow.
+    macauff_gaia3xvhs:
+      description: >-
+        Full description to follow.
+    macauff_gaia3xvirac2:
+      description: >-
+        Full description to follow.
+    vhsdr7:
+      description: >-
+        Full description to follow.
+    virac2:
+      description: >-
+        Full description to follow.
   availableDatasets:
     - "dp1"
     - "dp2"
-    - "macauff_gaiadr3xcatwise"
-    - "macauff_gaiadr3x2mass"
     - "ivoa_obscore"
     - "comcam_vista"
     - "twomass"
+    - "gaiadr3"
+    - "macauff_gaia3xvhs"
+    - "macauff_gaia3xvirac2"
+    - "vhsdr7"
+    - "virac2"
+    # - "macauff_gaiadr3xcatwise"
+    # - "macauff_gaiadr3x2mass"
   tap:
-    schemaVersion: "w.2026.48-dev.4b8b519"
-    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.48-dev.4b8b519.tar.gz"
+    schemaVersion: "w.2026.49.dev-e7da3d5"
+    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.49.dev-e7da3d5.tar.gz"
     servers:
       tap:
         schemas:
           - dp1
           - dp2
-          - macauff_gaiadr3xcatwise
-          - macauff_gaiadr3x2mass
           - ivoa_obscore
           - twomass
+          - gaiadr3
+          - macauff_gaia3xvhs
+          - macauff_gaia3xvirac2
+          - vhsdr7
+          - virac2
+          # - macauff_gaiadr3xcatwise
+          # - macauff_gaiadr3x2mass
         enabled: true
         databaseUrl: "postgresql://tap@192.41.122.236:5432/tap"
         databasePasswordKey: "tap-database-password"
