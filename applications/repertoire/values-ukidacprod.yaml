@@ -29,21 +29,33 @@ config:
   availableDatasets:
     - "dp1"
     - "dp2"
-    - "macauff_gaiadr3xcatwise"
-    - "macauff_gaiadr3x2mass"
     - "ivoa_obscore"
     - "comcam_vista"
+    - "twomass"
+    - "gaiadr3"
+    - "macauff_gaia3xvhs"
+    - "macauff_gaia3xvirac2"
+    - "vhsdr7"
+    - "virac2"
+    # - "macauff_gaiadr3xcatwise"
+    # - "macauff_gaiadr3x2mass"
   tap:
-    schemaVersion: "w.2026.35-dev.3966031"
-    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.35-dev.3966031.tar.gz"
+    schemaVersion: "w.2026.49.dev-e7da3d5"
+    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.49.dev-e7da3d5.tar.gz"
     servers:
       tap:
         schemas:
           - dp1
           - dp2
-          - macauff_gaiadr3xcatwise
-          - macauff_gaiadr3x2mass
           - ivoa_obscore
+          - twomass
+          - gaiadr3
+          - macauff_gaia3xvhs
+          - macauff_gaia3xvirac2
+          - vhsdr7
+          - virac2
+          # - macauff_gaiadr3xcatwise
+          # - macauff_gaiadr3x2mass
         enabled: true
         databaseUrl: "postgresql://tap@192.41.122.236:5432/tap"
         databasePasswordKey: "tap-database-password"
