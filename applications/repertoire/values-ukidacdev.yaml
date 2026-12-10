@@ -44,6 +44,15 @@ config:
     virac2:
       description: >-
         Full description to follow.
+    catwise:
+      description: >-
+        Full description to follow.
+    macauff_gaia3x2mass:
+      description: >-
+        Full description to follow.
+    macauff_gaia3xcatwise:
+      description: >-
+        Full description to follow.
   availableDatasets:
     - "dp1"
     - "dp2"
@@ -57,9 +66,12 @@ config:
     - "virac2"
     # - "macauff_gaiadr3xcatwise"
     # - "macauff_gaiadr3x2mass"
+    - catwise.yaml
+    - macauff_gaia3x2mass.yaml
+    - macauff_gaia3xcatwise.yaml
   tap:
-    schemaVersion: "w.2026.49.dev-e7da3d5"
-    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.49.dev-e7da3d5.tar.gz"
+    schemaVersion: "w.2026.50.dev-f839c0b"
+    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.50.dev-f839c0b.tar.gz"
     servers:
       tap:
         schemas:
@@ -74,6 +86,9 @@ config:
           - virac2
           # - macauff_gaiadr3xcatwise
           # - macauff_gaiadr3x2mass
+          - catwise
+          - macauff_gaia3x2mass
+          - macauff_gaia3xcatwise
         enabled: true
         databaseUrl: "postgresql://tap@192.41.122.236:5432/tap"
         databasePasswordKey: "tap-database-password"
