@@ -66,9 +66,9 @@ config:
     - "virac2"
     # - "macauff_gaiadr3xcatwise"
     # - "macauff_gaiadr3x2mass"
-    - catwise.yaml
-    - macauff_gaia3x2mass.yaml
-    - macauff_gaia3xcatwise.yaml
+    - catwise
+    - macauff_gaia3x2mass
+    - macauff_gaia3xcatwise
   tap:
     schemaVersion: "w.2026.50.dev-f839c0b"
     schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.50.dev-f839c0b.tar.gz"
