@@ -34,7 +34,7 @@ config:
     - "twomass"
     - "gaiadr3"
     - "macauff_gaia3xvhs"
-    - "macauff_gaia3xvirac2"
+    # - "macauff_gaia3xvirac2"
     - "vhsdr7"
     - "virac2"
     # - "macauff_gaiadr3xcatwise"
@@ -51,7 +51,7 @@ config:
           - twomass
           - gaiadr3
           - macauff_gaia3xvhs
-          - macauff_gaia3xvirac2
+          # - macauff_gaia3xvirac2
           - vhsdr7
           - virac2
           # - macauff_gaiadr3xcatwise
