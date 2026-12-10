@@ -2,4 +2,6 @@ config:
   databaseUrl: postgresql://semaphore@192.41.122.236:5432/semaphore
   enableGithubApp: true
   githubAppId: "3796384"
+  githubRepos:
+    - "lsst-uk/rsp_semaphore_broadcast_26"
   updateSchema: true
