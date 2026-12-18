@@ -70,8 +70,8 @@ config:
     - macauff_gaia3x2mass
     - macauff_gaia3xcatwise
   tap:
-    schemaVersion: "w.2026.51.dev-ab0b0fc"
-    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.51.dev-ab0b0fc.tar.gz"
+    schemaVersion: "w.2026.51.dev-d33778c"
+    schemaSourceTemplate: "https://github.com/lsst-uk/sdm_schemas/archive/refs/tags/w.2026.51.dev-d33778c.tar.gz"
     servers:
       tap:
         schemas:
