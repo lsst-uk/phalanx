@@ -14,7 +14,7 @@ config:
         position or brightness grounds, and information on the level to
         which objects suffer contamination due to hidden and unresolved
         background sources.
-        docsUrl: "https://dp1.lsst.io/"
+      docsUrl: "https://dp1.lsst.io/"
     comcam_vista:
       description: >-
         This dataset is produced with the LSST–VISTA Fusion Pipeline for the DP1 ComCam–VISTA data in
@@ -25,7 +25,7 @@ config:
         available optical and near-infrared bands. These fused products enable consistent photometric analysis
         across wavelengths, making them particularly well suited for colour studies, SED-based analysis, and
         any science that benefits from uniform measurements over all bands.
-        docsUrl: "https://community.lsst.org/t/lsst-dp1-vista-video-fusion-dataset-on-the-uk-rsp/12189"
+      docsUrl: "https://community.lsst.org/t/lsst-dp1-vista-video-fusion-dataset-on-the-uk-rsp/12189"
     twomass:
       description: >-
         2MASS near-IR whole-sky survey 1997-2001. Full description to follow.
