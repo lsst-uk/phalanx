@@ -26,15 +26,6 @@ config:
         across wavelengths, making them particularly well suited for colour studies, SED-based analysis, and
         any science that benefits from uniform measurements over all bands.
       docsUrl: "https://community.lsst.org/t/lsst-dp1-vista-video-fusion-dataset-on-the-uk-rsp/12189"
-    UKIDAC_roadmap:
-      description: >-
-        LSST:UK intends to host a full Independent Data Access Centre for the duration of the LSST survey,
-        hosting the current and most recent previous LSST Data Release, providing capacity for 20% of the
-        Rubin science community and running the Rubin Science Platform. 
-        The UK IDAC will also host user-generated products from UK in-kind contributions, including 
-        crowded-field crossmatch catalogues for relevant legacy surveys and fused VISTA-LSST data products. 
-        The UK IDAC is co-located with the UK Community Alert Broker, Lasair.    
-      docsUrl: "https://lsst-uk.atlassian.net/wiki/spaces/HOME/pages/5418483722/UK+Independent+Data+Access+Centre+Roadmap"
     twomass:
       description: >-
         2MASS near-IR whole-sky survey 1997-2001. Full description to follow.
